@@ -366,8 +366,8 @@ export function Features() {
                   <Image
                     src="/assets/icons/swipe_cue.svg"
                     alt={t("swipeCue")}
-                    width={28}
-                    height={28}
+                    width={52}
+                    height={65}
                     className="h-7 w-auto icon-secondary theme-icon opacity-50"
                   />
                   <span>{t("swipeCueText")}</span>

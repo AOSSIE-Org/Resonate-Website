@@ -103,6 +103,17 @@ describe('Features', () => {
   const mobileCue = () => liveRegions()[1] as HTMLElement;
   const desktopCue = () => liveRegions()[0] as HTMLElement;
 
+  it('preserves the intrinsic aspect ratio of the swipe cue icon', () => {
+    renderWithIntl(<Features />);
+
+    const icon = screen.getByAltText(t.swipeCue);
+
+    expect(icon).toHaveAttribute('width', '52');
+    expect(icon).toHaveAttribute('height', '65');
+    expect(icon).toHaveClass('h-7', 'w-auto');
+  });
+
+
   it.each(LOCALES)('shows the %s community block, tech stack and contribute links', (locale) => {
     renderWithIntl(<Features />, locale);
     const f = messages[locale].Features;
