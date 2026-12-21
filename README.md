@@ -267,6 +267,8 @@ The repository integrates the `lenis` library to provide smooth, high-performanc
 
 ### Getting Started
 
+Prerequisites: **Node.js** `v22` or higher (matches CI) and **npm** `v9` or higher.
+
 Install the project dependencies:
 ```bash
 npm install
@@ -300,20 +302,23 @@ Coverage is measured on the whole code base: every file in `src/` (pages, layout
 
 Tests in [`src/__tests__/`](src/__tests__/) render every page and component with React Testing Library in jsdom, inside `NextIntlClientProvider` with the real English and Hindi catalogs. They cover links, ARIA attributes, menus, the download modal (focus trap, Escape), the theme toggle and language switchers, the feature carousel, the scroll animations, SEO metadata, the sitemap and translation-catalog parity. [fast-check](https://fast-check.dev) property tests check invariants such as the 404 page redirecting exactly the `/room/<id>` links, any requested locale resolving to a supported one, and the scroll-driven phone pose staying within bounds. Shared mocks for what jsdom lacks (`next/navigation`, observers, canvas) live in [`src/__tests__/setup.ts`](src/__tests__/setup.ts) and [`src/__tests__/helpers/`](src/__tests__/helpers/).
 
+**Tests are required for new code:** CI fails below 90% lines, statements, functions and branches. New or changed code must add or update tests in `src/__tests__/`: render components with React Testing Library inside the real message catalogs (see `src/__tests__/helpers/intl.tsx`) and assert behaviour, not snapshots. Prefer [fast-check](https://fast-check.dev) property tests where the input space is large. New coverage exclusions need a reason in [`vitest.config.ts`](vitest.config.ts).
+
+### Code Style & Architecture
+
+- **Next.js 16 App Router:** Use React Server Components by default. Use `"use client"` only for interactive stateful components.
+- **Tailwind CSS v4:** Use central semantic CSS variables (`bg-background`, `text-foreground`). Avoid ad-hoc inline dark classes.
+- **Internationalization (i18n):** User-visible strings should be added to catalog files in `src/messages/en.json` and `src/messages/hi.json`. Use navigation helpers from `src/i18n/navigation.ts`.
+- **Zero TODOs Policy:** Ensure all code, documentation, and metadata files contain no remaining `TODO` placeholders.
+
 ---
 
 ## 🤝 Contributing
 
-We welcome contributions of all kinds! To contribute:
+We welcome contributions of all kinds! See [CONTRIBUTING.md](CONTRIBUTING.md). In addition, for this project:
 
-1. Fork the repository and create your feature branch (`git checkout -b feature/AmazingFeature`).
-2. Commit your changes (`git commit -m 'feat: Add some AmazingFeature'`).
-3. Ensure code quality (CI runs the same checks):
-   - `npm run lint`
-   - `npm run test:coverage`
-   - `npm run build`
-4. Sign off your commits (`git commit -s`), see [CONTRIBUTING.md](CONTRIBUTING.md).
-5. Push your branch (`git push origin feature/AmazingFeature`).
-6. Open a Pull Request and share it in the project's Discord channel.
+- Ensure code quality before opening a PR (CI runs the same checks): `npm run lint`, `npm run test:coverage`, `npm run build`.
+- Sign off your commits (`git commit -s`) according to the Developer Certificate of Origin in [`DCO.md`](DCO.md).
+- Ask questions and share your PR in the [#resonate channel](https://discord.com/channels/1022871757289422898/1317913663360864346) on the [AOSSIE Discord server](https://discord.gg/hjUhu33uAn) (join the server first; the channel link only opens for members).
 
 © 2026 AOSSIE. Released under the [GNU GPL v3.0](LICENSE).
